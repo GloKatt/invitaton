@@ -2,6 +2,7 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    font-family: "Playfair Display", serif;
 
 }
 main{
@@ -9,7 +10,7 @@ main{
     height: 100dvh;
     width: 100%;
 }
-.imgdup {
+.imgdup {  
     position: absolute;
     top: 0;
     left: 0;
@@ -19,7 +20,7 @@ main{
     z-index: -1;
 }
 .invitation{
-    padding-top: 20rem;
+    padding-top: 11rem;
     font-size: 2rem;
     text-align: center;
     font-size: 5rem;
@@ -27,7 +28,7 @@ main{
     text-decoration: dashed;
 }
 .scroll{
-    margin-top: 20rem;
+    margin-top: 17rem;
     font-size: 1.4rem;
     text-align: center;
     color: rgb(255, 255, 255);
@@ -95,19 +96,54 @@ i{
     font-size: 1.5rem;
 } */
 footer{
-    background-color: blue;
-    position: fixed;
-    size: 2rem;
+    background-color: rgb(2, 2, 52);
+    font-size: 1.3rem;
+    color: #bababa;
+    text-align: center;
+    padding: 0;
+    margin: 0;
 }
 .imglocalisation{
-    width: 25rem;
+    width: 23rem;
     height: 11rem;
     border: rvb(126, 72, 32) ;
     border-radius: 20px;
     margin-top: 1rem;
 }
-
-
+/* compte à rebours debut */
+.countdown-box{
+    margin: 10px;
+    padding-top: 3rem;
+    padding:0 0.5rem;
+    font-size: 1.6rem;
+    text-align:center;
+    background-color: rgb(126, 72, 32, 0.1);
+    border-radius: 15px;
+}
+.countdown {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+}
+.countdown span {
+    font-family: "Playfair Display", serif;
+    font-size: 27px;
+    font-weight: 500;
+    letter-spacing: 2px;
+}
+.countdown small {
+    font-size: 13px;
+    letter-spacing: 1px;
+    margin-top: 4px;
+    opacity: 0.9;
+}
+.countdown div { 
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+/* compte à rebours fin */
 
 /* le code que j'ai pas ecrit */
 @media (max-width: 600px) {
@@ -131,3 +167,54 @@ footer{
 
 }
 /* le code que j'ai pas ecrit */
+
+/*Animation debut*/
+.scroll-animation {
+    opacity: 0;
+    transform: translateY(50px);
+
+    /* Animation douce */
+    transition:
+        opacity 1s ease,
+        transform 1s ease;
+}
+
+/*
+   Cette classe sera ajoutée par JavaScript
+   lorsque l'élément entre dans l'écran.
+*/
+.scroll-animation.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* =========================================
+   ANIMATION POUR LE BÉBÉ OLIVE
+   ========================================= */
+
+.bebe.scroll-animation {
+    transform: translateY(40px) scale(0.95);
+}
+
+.bebe.scroll-animation.show {
+    transform: translateY(0) scale(1);
+}
+
+
+/* =========================================
+   ANIMATION DES INFORMATIONS
+   ========================================= */
+
+.date.scroll-animation,
+.dresscode.scroll-animation,
+.adress.scroll-animation {
+    transform: translateY(30px);
+}
+
+.date.scroll-animation.show,
+.dresscode.scroll-animation.show,
+.adress.scroll-animation.show {
+    transform: translateY(0);
+}
+/*Animation Fin*/
